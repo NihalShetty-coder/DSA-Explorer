@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Algorithm Explorer - Web</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --terminal-bg: #1e293b;
+            --terminal-header: #334155;
+            --input-bg: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar for Controls */
+        .sidebar {
+            width: 350px;
+            background-color: var(--terminal-bg);
+            padding: 2rem;
+            border-right: 1px solid var(--terminal-header);
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #94a3b8;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            border: 1px solid #475569;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            box-sizing: border-box;
+            font-family: inherit;
+            margin-bottom: 0.5rem;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* Main Area for Terminal */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            margin-top: 0;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .terminal {
+            flex: 1;
+            background-color: #000;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        .terminal-header {
+            background-color: var(--terminal-header);
+            padding: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #eab308; }
+        .dot-green { background-color: #22c55e; }
+
+        .terminal-body {
+            flex: 1;
+            padding: 1.5rem;
+            font-family: "Fira Code", Consolas, Monaco, monospace;
+            font-size: 0.95rem;
+            color: #a7f3d0;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+        
+        /* Utility Classes */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Controls</h2>
+
+        <div class="control-group">
+            <label>Category</label>
+            <select id="category" onchange="updateUI()">
+                <optgroup label="Algorithms">
+                    <option value="sorting">Sorting</option>
+                    <option value="searching">Searching</option>
+                    <option value="graph">Graph Traversal</option>
+                    <option value="recursion">Recursion Visualizer</option>
+                </optgroup>
+                <optgroup label="Data Structures">
+                    <option value="array_ds">Array</option>
+                    <option value="stack_ds">Stack</option>
+                    <option value="queue_ds">Queue</option>
+                    <option value="ll_ds">Linked List</option>
+                    <option value="bst_ds">Binary Search Tree</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- ALGORITHM INPUTS -->
+        <div id="algo-inputs">
+            <div class="control-group">
+                <label>Algorithm</label>
+                <select id="algorithm"></select>
+            </div>
+
+            <div class="control-group hidden" id="array-group">
+                <label>Array (comma-separated)</label>
+                <input type="text" id="array" placeholder="e.g., 5, 2, 9, 1, 5, 6">
+            </div>
+
+            <div class="control-group hidden" id="target-group">
+                <label>Target Number</label>
+                <input type="text" id="target" placeholder="e.g., 9">
+            </div>
+
+            <div class="control-group hidden" id="start-node-group">
+                <label>Start Node (Graph)</label>
+                <input type="text" id="start-node" placeholder="e.g., A">
+            </div>
+
+            <div class="control-group hidden" id="n-value-group">
+                <label>N Value (Integer)</label>
+                <input type="text" id="n-value" placeholder="e.g., 5">
+            </div>
+            
+            <button onclick="executeAlgo()">Run Algorithm</button>
+        </div>
+
+        <!-- DATA STRUCTURE INPUTS -->
+        <div id="ds-inputs" class="hidden">
+            <div class="control-group">
+                <label>Action</label>
+                <select id="ds-action" onchange="updateDSUI()"></select>
+            </div>
+            
+            <div class="control-group hidden" id="ds-index-group">
+                <label>Index</label>
+                <input type="text" id="ds-index" placeholder="e.g., 0">
+            </div>
+
+            <div class="control-group hidden" id="ds-value-group">
+                <label>Value</label>
+                <input type="text" id="ds-value" placeholder="e.g., 42">
+            </div>
+            
+            <button onclick="executeDS()">Execute Action</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h1>DSA Algorithm Explorer</h1>
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="terminal-body" id="terminal-output">Welcome to the DSA Explorer Web Console!
+Select a category on the left to begin tracing operations...</div>
+        </div>
+    </div>
+
+    <script>
+        const ALGO_CONFIG = {
+            sorting: {
+                algos: { bubble: 'Bubble Sort', selection: 'Selection Sort', merge: 'Merge Sort' },
+                inputs: ['array-group']
+            },
+            searching: {
+                algos: { linear: 'Linear Search', binary: 'Binary Search' },
+                inputs: ['array-group', 'target-group']
+            },
+            graph: {
+                algos: { bfs: 'BFS', dfs: 'DFS' },
+                inputs: ['start-node-group']
+            },
+            recursion: {
+                algos: { factorial: 'Factorial', fibonacci: 'Fibonacci' },
+                inputs: ['n-value-group']
+            }
+        };
+
+        const DS_CONFIG = {
+            array_ds: { traverse: 'Traverse (View)', insert: 'Insert', delete: 'Delete', update: 'Update', search: 'Search' },
+            stack_ds: { view: 'View Stack', push: 'Push', pop: 'Pop', peek: 'Peek' },
+            queue_ds: { view: 'View Queue', enqueue: 'Enqueue', dequeue: 'Dequeue', front: 'Front', rear: 'Rear' },
+            ll_ds: { traverse: 'Traverse (View)', insert: 'Insert', delete: 'Delete', search: 'Search' },
+            bst_ds: { inorder: 'Inorder Traversal', insert: 'Insert', search: 'Search' }
+        };
+
+        function hideAllInputs() {
+            ['array-group', 'target-group', 'start-node-group', 'n-value-group', 'ds-index-group', 'ds-value-group'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        function updateUI() {
+            const category = document.getElementById('category').value;
+            const algoInputs = document.getElementById('algo-inputs');
+            const dsInputs = document.getElementById('ds-inputs');
+            
+            hideAllInputs();
+
+            if (category.endsWith('_ds')) {
+                // It's a Data Structure
+                algoInputs.classList.add('hidden');
+                dsInputs.classList.remove('hidden');
+                
+                const actionSelect = document.getElementById('ds-action');
+                actionSelect.innerHTML = '';
+                const actions = DS_CONFIG[category];
+                for (const [key, label] of Object.entries(actions)) {
+                    actionSelect.innerHTML += `<option value="${key}">${label}</option>`;
+                }
+                updateDSUI();
+            } else {
+                // It's an Algorithm
+                algoInputs.classList.remove('hidden');
+                dsInputs.classList.add('hidden');
+                
+                const algoSelect = document.getElementById('algorithm');
+                algoSelect.innerHTML = '';
+                const config = ALGO_CONFIG[category];
+                
+                for (const [key, label] of Object.entries(config.algos)) {
+                    algoSelect.innerHTML += `<option value="${key}">${label}</option>`;
+                }
+                
+                config.inputs.forEach(id => document.getElementById(id).classList.remove('hidden'));
+            }
+        }
+
+        function updateDSUI() {
+            hideAllInputs();
+            const action = document.getElementById('ds-action').value;
+            const indexGroup = document.getElementById('ds-index-group');
+            const valueGroup = document.getElementById('ds-value-group');
+            
+            // Actions requiring Value
+            if (['insert', 'update', 'search', 'push', 'enqueue'].includes(action)) {
+                valueGroup.classList.remove('hidden');
+            }
+            // Actions requiring Index
+            if (['insert', 'update', 'delete'].includes(action) && document.getElementById('category').value === 'array_ds') {
+                indexGroup.classList.remove('hidden');
+            }
+        }
+
+        async function executeAlgo() {
+            const output = document.getElementById('terminal-output');
+            output.innerHTML = 'Running...';
+            
+            const payload = {
+                category: document.getElementById('category').value,
+                algorithm: document.getElementById('algorithm').value,
+                array: document.getElementById('array').value,
+                target: document.getElementById('target').value,
+                start_node: document.getElementById('start-node').value,
+                n_value: document.getElementById('n-value').value
+            };
+
+            const response = await fetch('/api/execute', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            output.innerHTML = data.logs || 'No output.';
+            output.scrollTop = output.scrollHeight;
+        }
+
+        async function executeDS() {
+            const output = document.getElementById('terminal-output');
+            output.innerHTML = 'Executing...';
+            
+            const payload = {
+                category: document.getElementById('category').value,
+                action: document.getElementById('ds-action').value,
+                index: document.getElementById('ds-index').value,
+                value: document.getElementById('ds-value').value
+            };
+
+            const response = await fetch('/api/execute', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            output.innerHTML = data.logs || 'No output.';
+            output.scrollTop = output.scrollHeight;
+        }
+
+        // Initialize UI on load
+        window.onload = updateUI;
+    </script>
+</body>
+</html>

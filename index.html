@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Algorithm Explorer</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --terminal-bg: #1e293b;
+            --terminal-header: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background-color: var(--terminal-bg);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #334155;
+        }
+
+        .feature-card h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+
+        /* Terminal CSS Window */
+        .terminal {
+            width: 100%;
+            max-width: 800px;
+            background-color: #000;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
+        }
+
+        .terminal-header {
+            background-color: var(--terminal-header);
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #eab308; }
+        .dot-green { background-color: #22c55e; }
+
+        .terminal-body {
+            padding: 1.5rem;
+            font-family: "Fira Code", Consolas, Monaco, "Courier New", monospace;
+            font-size: 0.9rem;
+            color: #a7f3d0;
+            white-space: pre-wrap;
+        }
+
+        .command { color: #f8fafc; }
+        .prompt { color: #fbbf24; }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.25rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DSA Algorithm Explorer</h1>
+            <p class="subtitle">An interactive CLI engine that visualizes internal data structure operations and algorithm execution step-by-step.</p>
+        </header>
+
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+            </div>
+            <div class="terminal-body">
+<span class="prompt">$</span> <span class="command">python main.py</span>
+
+====================================
+       DSA Algorithm Explorer       
+====================================
+1. Data Structures
+2. Sorting Algorithms
+3. Searching Algorithms
+4. Graph Algorithms
+5. Recursion Visualizer
+6. Exit
+====================================
+Enter Choice: 2
+
+====================================
+         Sorting Algorithms         
+====================================
+1. Bubble Sort
+2. Selection Sort
+3. Merge Sort
+4. Back
+Enter Choice: 1
+Enter numbers separated by space: 5 3 8 1
+
+Compare 5 and 3
+Swap Performed
+Array:
+[3, 5, 8, 1]
+
+Compare 5 and 8
+...</div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>Step-by-step Tracing</h3>
+                <p>Doesn't just give you the answer. Watch exactly how pointers move, queues update, and trees split in real-time.</p>
+            </div>
+            <div class="feature-card">
+                <h3>10+ Implementations</h3>
+                <p>Includes Arrays, Linked Lists, BSTs, Sorting, Searching, and Graph Traversal algorithms built from scratch.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Complexity Analysis</h3>
+                <p>Automatically tracks real execution time, recursion depth, total swaps, and compares them against Big-O theory.</p>
+            </div>
+        </div>
+
+        <a href="https://github.com/yourusername/dsa-algorithm-explorer" class="btn">View Source on GitHub</a>
+    </div>
+</body>
+</html>
